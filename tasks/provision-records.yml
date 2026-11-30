@@ -16,6 +16,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/zones/{{ _zone }}"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: GET
         status_code: "{{ [200] + (pdns_provision_ignore_missing_zone | bool | ternary([404], [])) }}"
       loop: "{{ pdns_provision_records | map(attribute='zone') | unique | list }}"
@@ -43,6 +44,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/zones/{{ _record.zone }}"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: PATCH
         body_format: json
         body:

@@ -24,6 +24,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/autoprimaries"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: GET
         status_code:
           - 200
@@ -41,6 +42,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/autoprimaries"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: POST
         body_format: json
         body: "{{ {'account': ''} | ansible.builtin.combine(_autoprimary) }}"
@@ -63,6 +65,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/autoprimaries/{{ _stored.ip }}/{{ _stored.nameserver }}"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: DELETE
         status_code:
           - 204

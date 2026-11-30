@@ -14,6 +14,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/zones/{{ _zone }}/cryptokeys"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: GET
         status_code: "{{ [200] + (pdns_provision_ignore_missing_zone | bool | ternary([404], [])) }}"
       run_once: "{{ pdns_provision_run_once | bool }}"
@@ -42,6 +43,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/zones/{{ _cryptokey.zone }}/cryptokeys"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: POST
         body_format: json
         body: "{{ _cryptokey | dict2items | rejectattr('key', 'in', ['zone', 'force']) | items2dict }}"

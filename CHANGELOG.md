@@ -1,6 +1,7 @@
 ## Unreleased
 
 BUG FIXES:
+- Add `pdns_provision_api_timeout` (default 90 seconds) and apply it to every provisioning API call. `ansible.builtin.uri` defaults to 30 seconds and the zone list endpoint returns every zone in one response, so a large installation failed with `Request failed: timed out` while the server was healthy
 - Move the `pdns_backends` default to `default_pdns_backends` and reference it through a template string, the way `pdns_backends_packages` already is. With `hash_behaviour=merge` the plain dict default was merged into the backends declared in inventory, so `launch+=bind` appeared next to the intended backend and, the bind module not being installed, the server failed to start
 - Add `bind` to the Debian backend package map (`pdns-backend-bind`), so a declared bind backend gets its package installed; on repo.powerdns.com 4.8+ and on Debian/Ubuntu it is a separate package
 

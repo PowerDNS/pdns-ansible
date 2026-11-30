@@ -10,6 +10,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/networks"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: GET
         status_code:
           - 200
@@ -29,6 +30,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/networks/{{ _network.network }}"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: PUT
         body_format: json
         body: "{{ _network | dict2items | rejectattr('key', 'equalto', 'network') | items2dict }}"
@@ -56,6 +58,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/networks/{{ _stored.network }}"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: PUT
         body_format: json
         body:

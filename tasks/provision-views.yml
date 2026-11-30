@@ -13,6 +13,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/views/{{ _view }}"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: GET
         status_code:
           - 200
@@ -40,6 +41,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/views/{{ _member.0.view }}"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: POST
         body_format: json
         body:
@@ -76,6 +78,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/views/{{ _member.0._view }}/{{ _member.1 }}"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: DELETE
         status_code:
           - 204
