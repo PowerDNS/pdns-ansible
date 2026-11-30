@@ -109,7 +109,8 @@ pdns_disable_handlers: false
 # end of the play. Set this when the role runs more than once in a play.
 pdns_flush_handlers: false
 
-# When true, manage SELinux booleans and ports on SELinux-enabled systems.
+# When true, manage SELinux booleans and ports on SELinux-enabled systems, and
+# apply the policy context to the directories that the role creates.
 pdns_manage_selinux: true
 
 # PowerDNS Authoritative Server configuration file and directory
