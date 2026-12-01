@@ -545,6 +545,14 @@ instance it just configured. Each resource has its own list:
 | `pdns_provision_networks` | Networks mapped to a view |
 | `pdns_provision_pdnsutils` | Commands run through `pdnsutil` |
 
+```yaml
+pdns_provision_api_timeout: 90
+```
+
+Timeout of every provisioning API call, in seconds. The zone list endpoint returns every zone in
+one response, so a large installation needs more than the 30 seconds that `ansible.builtin.uri`
+allows by default.
+
 > **`pdns_autoprimaries` is deprecated and will be removed in the next release.**
 > Rename it to `pdns_provision_autoprimaries`, which is the same list under the
 > name the rest of the family uses. Nothing breaks in the meantime:

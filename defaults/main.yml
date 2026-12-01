@@ -358,6 +358,12 @@ pdns_provision: false
 # behaviours that change or drop data that is already on the server.
 ##
 
+# Per-request timeout of every provisioning API call, in seconds.
+# ansible.builtin.uri defaults to 30, which the zone list exceeds once an
+# installation holds tens of thousands of zones: that endpoint returns all of
+# them in one response and has no pagination.
+pdns_provision_api_timeout: 90
+
 # DEPRECATED: use pdns_provision_autoprimaries below.
 #
 # This name is the odd one out in a family where every other list is

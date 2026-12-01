@@ -17,6 +17,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/zones/{{ _zone }}/metadata"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: GET
         status_code: "{{ [200] + (pdns_provision_ignore_missing_zone | bool | ternary([404], [])) }}"
       run_once: "{{ pdns_provision_run_once | bool }}"
@@ -41,6 +42,7 @@
         headers:
           X-Api-Key: "{{ pdns_config['api-key'] }}"
         url: "{{ pdns_api_url }}/zones/{{ _metadata.zone }}/metadata/{{ _metadata.kind }}"
+        timeout: "{{ pdns_provision_api_timeout }}"
         method: PUT
         body_format: json
         body: "{{ _metadata | dict2items | rejectattr('key', 'in', ['zone', 'kind']) | items2dict }}"
