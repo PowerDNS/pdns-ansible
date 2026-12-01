@@ -181,8 +181,7 @@
     - pdns_package_state == 'absent'
     - ansible_facts.service_mgr == 'systemd'
   tags:
-    - config
-    - service
+    - install
   block:
     - name: Remove the PowerDNS drop-in override directory (systemd)
       ansible.builtin.file:
@@ -211,6 +210,7 @@
          or (_pdns_service_override_removed is defined and _pdns_service_override_removed.changed) }}
   when: pdns_package_state != 'absent'
   tags:
+    - config
     - service
 
 # Provisioning talks to the API of the running server with the configured

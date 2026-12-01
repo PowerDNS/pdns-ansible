@@ -433,7 +433,10 @@ Tags for `--tags` / `--skip-tags`:
 
 Prerequisites carry several tags. The fact deriving the repository name is tagged `install` +
 `repository`; version detection is tagged `config` + `backend`, since the backend tasks need the
-running version to locate the schema files.
+running version to locate the schema files. The service start task is tagged `config` and
+`service`: `--tags config` also applies the desired service state, and `--skip-tags config,service`
+leaves it alone and only installs. The uninstall cleanup of the systemd drop-ins is tagged `install`,
+so that install-only run still removes them.
 
 Contributors: tags belong on the tasks inside the included files, not only on the `include_tasks`
 in `tasks/main.yml`. A dynamic `include_tasks` does not pass its tags to included tasks, so a task
