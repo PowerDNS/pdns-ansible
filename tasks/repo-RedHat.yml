@@ -56,17 +56,6 @@
     - install
     - repository
 
-- name: Install policycoreutils-python-utils to manage an SELinux environment.
-  ansible.builtin.package:
-    name: policycoreutils-python-utils
-    state: present
-  when:
-    - ansible_facts.distribution in [ 'RedHat', 'CentOS', 'Rocky', 'AlmaLinux', 'OracleLinux' ]
-    - ansible_facts.distribution_major_version | int >= 8
-  tags:
-    - install
-    - repository
-
 - name: Add the PowerDNS YUM Repository
   ansible.builtin.yum_repository:
     name: "{{ pdns_auth_repo_name }}"
