@@ -12,6 +12,16 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' \
     > /etc/apt/apt.conf.d/80-molecule-retries
 
+# Debian 11 is end-of-life and its packages left the main mirrors: the index of
+# deb.debian.org still lists files that answer "404 Not Found". Point it at
+# archive.debian.org, whose Release files have expired, so do not check their
+# validity. bullseye-updates is gone from the archive, so that line goes.
+RUN . /etc/os-release && \
+    if [ "${VERSION_CODENAME}" = "bullseye" ]; then \
+        printf 'deb http://archive.debian.org/debian bullseye main\ndeb http://archive.debian.org/debian-security bullseye-security main\n' > /etc/apt/sources.list && \
+        printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/81-molecule-archive; \
+    fi
+
 # The package list is the minimum these images lack. `bash`, `awk`, `grep` and
 # `hostname` come with the base image, and `net-tools` and `procps` are gone
 # because nothing calls `netstat` or `ps`. `iproute2` stays because `ss` is what

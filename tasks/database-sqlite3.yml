@@ -15,6 +15,7 @@
         group: "{{ pdns_group }}"
         state: directory
         mode: "0750"
+        setype: "{{ '_default' if pdns_manage_selinux | bool else omit }}"
       with_items: "{{ pdns_sqlite_databases_locations }}"
 
     - name: Determine location of the SQL file
