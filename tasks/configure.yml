@@ -65,6 +65,7 @@
     owner: "{{ item.owner | default(pdns_file_owner) }}"
     group: "{{ item.group | default(pdns_file_group) }}"
     mode: "{{ item.mode | default('0750') }}"
+    setype: "{{ '_default' if pdns_manage_selinux | bool else omit }}"
   loop: "{{ pdns_config_additional_dirs }}"
   loop_control:
     label: "{{ item.path | default(item) }}"

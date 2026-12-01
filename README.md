@@ -167,7 +167,8 @@ Run the notified handlers at the end of the role instead of at the end of the pl
 pdns_manage_selinux: true
 ```
 
-Enable management of SELinux booleans and ports on SELinux-enabled systems.
+Enable management of SELinux booleans and ports on SELinux-enabled systems, and apply the policy
+context to the directories that the role creates.
 Set to `false` to skip SELinux changes entirely.
 
 ```yaml
