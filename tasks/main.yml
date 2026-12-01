@@ -61,8 +61,8 @@
     - selinux
     - config
 
-- name: Install and configure MySQL database
-  ansible.builtin.include_tasks: database-mysql.yml
+- name: Install the MySQL database dependencies
+  ansible.builtin.include_tasks: database-mysql-install.yml
   when:
     - >-
       (
@@ -76,11 +76,27 @@
       | length) > 0
   tags:
     - install
+    - backend
+
+- name: Configure the MySQL databases
+  ansible.builtin.include_tasks: database-mysql.yml
+  when:
+    - >-
+      (
+        pdns_package_state != 'absent'
+        and pdns_mysql_manage_database | bool
+      ) or pdns_mysql_packages_state == 'absent'
+    - >-
+      (pdns_backends | dict2items
+      | selectattr('key', 'match', '^gmysql(:.*)?$')
+      | list
+      | length) > 0
+  tags:
     - config
     - backend
 
-- name: Install and configure PostgreSQL database
-  ansible.builtin.include_tasks: database-pgsql.yml
+- name: Install the PostgreSQL database dependencies
+  ansible.builtin.include_tasks: database-pgsql-install.yml
   when:
     - >-
       (
@@ -94,11 +110,27 @@
       | length) > 0
   tags:
     - install
+    - backend
+
+- name: Configure the PostgreSQL databases
+  ansible.builtin.include_tasks: database-pgsql.yml
+  when:
+    - >-
+      (
+        pdns_package_state != 'absent'
+        and pdns_pgsql_manage_database | bool
+      ) or pdns_pgsql_packages_state == 'absent'
+    - >-
+      (pdns_backends | dict2items
+      | selectattr('key', 'match', '^gpgsql(:.*)?$')
+      | list
+      | length) > 0
+  tags:
     - config
     - backend
 
-- name: Install and configure SQlite database
-  ansible.builtin.include_tasks: database-sqlite3.yml
+- name: Install the SQlite database dependencies
+  ansible.builtin.include_tasks: database-sqlite3-install.yml
   when:
     - >-
       (
@@ -107,6 +139,17 @@
       ) or pdns_sqlite_package_state == 'absent'
   tags:
     - install
+    - backend
+
+- name: Configure the SQlite databases
+  ansible.builtin.include_tasks: database-sqlite3.yml
+  when:
+    - >-
+      (
+        pdns_package_state != 'absent'
+        and pdns_sqlite_databases_locations | length > 0
+      ) or pdns_sqlite_package_state == 'absent'
+  tags:
     - config
     - backend
 
