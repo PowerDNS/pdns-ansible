@@ -1,0 +1,9 @@
+---
+
+- name: Install the MySQL dependencies
+  ansible.builtin.package:
+    name: "{{ pdns_mysql_packages }}"
+    state: "{{ pdns_mysql_packages_state }}"
+  tags:
+    - install
+    - backend
