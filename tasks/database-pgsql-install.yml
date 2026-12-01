@@ -1,0 +1,9 @@
+---
+
+- name: Install the PostgreSQL dependencies
+  ansible.builtin.package:
+    name: "{{ pdns_pgsql_packages }}"
+    state: "{{ pdns_pgsql_packages_state }}"
+  tags:
+    - install
+    - backend

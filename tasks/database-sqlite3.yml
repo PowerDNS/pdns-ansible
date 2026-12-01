@@ -1,24 +1,5 @@
 ---
 
-- name: Install the SQLite dependencies on RedHat
-  ansible.builtin.package:
-    name: sqlite
-    state: "{{ pdns_sqlite_package_state }}"
-  when: ansible_facts.os_family == 'RedHat'
-  tags:
-    - install
-    - backend
-
-- name: Install the SQLite dependencies on Debian
-  ansible.builtin.package:
-    name: sqlite3
-    state: "{{ pdns_sqlite_package_state }}"
-  when: ansible_facts.os_family == 'Debian'
-  tags:
-    - install
-    - config
-    - backend
-
 - name: Manage the PowerDNS SQLite databases
   when:
     - pdns_package_state != 'absent'
