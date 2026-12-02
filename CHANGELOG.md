@@ -1,3 +1,8 @@
+## Unreleased
+
+BUG FIXES:
+- Install EPEL on RedHat-family hosts that use the distribution packages (`pdns_install_repo` empty) when `pdns_install_epel` is true, the default. The EPEL tasks only ran as part of the custom repository setup, so on these hosts the `pdns` package, which comes from EPEL, was not found
+
 ## v1.12.0 (01-12-2026)
 
 BUG FIXES:
