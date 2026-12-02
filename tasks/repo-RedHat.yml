@@ -18,32 +18,11 @@
     - install
     - repository
 
-- name: Install EPEL repositories on RedHat-family distributions
-  when: pdns_install_epel
+- name: Install EPEL repositories
+  ansible.builtin.include_tasks: epel-RedHat.yml
   tags:
     - install
     - repository
-  block:
-
-    - name: Install epel-release on CentOS
-      ansible.builtin.package:
-        name: epel-release
-        state: present
-      when: ansible_facts.distribution in [ 'CentOS', 'Rocky', 'AlmaLinux' ]
-
-    - name: Install epel-release on RHEL
-      ansible.builtin.package:
-        name: "https://dl.fedoraproject.org/pub/epel/epel-release-latest-{{ ansible_facts.distribution_major_version }}.noarch.rpm"
-        state: present
-      when: ansible_facts.distribution in [ 'RedHat' ]
-
-    - name: Install epel-release on OracleLinux
-      ansible.builtin.package:
-        name:
-          - "oracle-epel-release-el{{ ansible_facts.distribution_major_version }}"
-        state: present
-
-      when: ansible_facts.distribution in [ 'OracleLinux' ]
 
 - name: Install yum-plugin-priorities
   ansible.builtin.package:
