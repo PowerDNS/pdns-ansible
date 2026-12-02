@@ -19,7 +19,10 @@
     - repository
 
 - name: Install EPEL repositories
-  ansible.builtin.import_tasks: epel-RedHat.yml
+  ansible.builtin.include_tasks: epel-RedHat.yml
+  tags:
+    - install
+    - repository
 
 - name: Install yum-plugin-priorities
   ansible.builtin.package:
