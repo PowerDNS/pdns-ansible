@@ -1,7 +1,7 @@
-## Unreleased
+## v1.12.1 (02-12-2026)
 
 BUG FIXES:
-- Install EPEL on RedHat-family hosts that use the distribution packages (`pdns_install_repo` empty) when `pdns_install_epel` is true, the default. The EPEL tasks only ran as part of the custom repository setup, so on these hosts the `pdns` package, which comes from EPEL, was not found
+- Install EPEL on RedHat-family hosts that use the distribution packages (`pdns_install_repo` empty) when `pdns_install_epel` is true, the default. The EPEL tasks only ran as part of the custom repository setup, so on these hosts the `pdns` package, which comes from EPEL, was not found ([\#284](https://github.com/PowerDNS/pdns-ansible/pull/284))
 
 ## v1.12.0 (01-12-2026)
 
