@@ -59,9 +59,10 @@ pdns_install_repo_regex: "{{ '^' + pdns_install_repo_name + '\\.(list|sources|re
 pdns_remove_versioned_repo_regex: '^powerdns-auth-(master|\d+)\.(list|sources|repo|asc)$'
 pdns_remove_versioned_repo_files: true
 
-# Install the EPEL repository.
-# EPEL is needed to satisfy some PowerDNS Authoritative Server dependencies like protobuf
-pdns_install_epel: true
+# Install the EPEL repository. EPEL is needed to satisfy some dependencies of the
+# packages of a PowerDNS repository, so it defaults to true when pdns_install_repo
+# is set. Set it to true with the distribution packages to install from EPEL.
+pdns_install_epel: "{{ pdns_install_repo | length > 0 }}"
 
 # The name of the PowerDNS Authoritative Server package
 pdns_package_name: "{{ default_pdns_package_name }}"
