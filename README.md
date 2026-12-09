@@ -81,11 +81,13 @@ When `pdns_install_repo.apt_version` is set, this role configures Debian-family 
 If `apt_version` is omitted, the legacy `apt_repo` string is used with `ansible.builtin.apt_repository`.
 
 ```yaml
- pdns_install_epel: true
+pdns_install_epel: "{{ pdns_install_repo | length > 0 }}"
 ```
 
-By default, install EPEL to satisfy some PowerDNS Authoritative Server dependencies like `protobuf`.
-To skip the installation of EPEL set `pdns_install_epel` to `false`.
+Install the EPEL repository on RedHat-family distributions. By default EPEL is installed only together
+with a PowerDNS repository (`pdns_install_repo` set), to satisfy dependencies of its packages like `protobuf`.
+With the distribution packages (`pdns_install_repo` empty) EPEL is left alone; set `pdns_install_epel` to `true`
+to install the packages from EPEL. Set it to `false` to never install EPEL.
 
 ```yaml
 pdns_package_name: "{{ default_pdns_package_name }}"
