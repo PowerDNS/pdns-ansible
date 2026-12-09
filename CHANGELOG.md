@@ -1,7 +1,7 @@
-## Unreleased
+## v1.13.0 (09-12-2026)
 
 BREAKING CHANGES:
-- `pdns_install_epel` defaults to `true` only when `pdns_install_repo` is set. With the distribution packages EPEL is no longer installed unless `pdns_install_epel` is set to `true`, which is needed where the packages come from EPEL
+- `pdns_install_epel` defaults to `true` only when `pdns_install_repo` is set. With the distribution packages EPEL is no longer installed unless `pdns_install_epel` is set to `true`, which is needed where the packages come from EPEL ([\#286](https://github.com/PowerDNS/pdns-ansible/pull/286))
 
 ## v1.12.1 (02-12-2026)
 
